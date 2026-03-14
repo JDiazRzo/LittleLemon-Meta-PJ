@@ -1,0 +1,57 @@
+/* =====================================================
+   LITTLE LEMON — Global Styles
+   ===================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Markazi+Text:wght@400;700&family=Karla:wght@400;500;600;700&display=swap');
+
+:root {
+  --color-primary:    #F4CE14;
+  --color-secondary:  #495E57;
+  --color-highlight:  #EE9972;
+  --color-dark:       #333333;
+  --color-light:      #F5F5F5;
+  --color-border:     #ddd;
+  --font-display: 'Markazi Text', 'Georgia', serif;
+  --font-body:    'Karla', 'Helvetica Neue', sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 16px;
+  color: var(--color-dark);
+  background: #fff;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  line-height: 1.2;
+}
+
+img { max-width: 100%; display: block; }
+
+a { color: inherit; }
+
+:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+:focus:not(:focus-visible) { outline: none; }
+
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+  border: 0;
+}
