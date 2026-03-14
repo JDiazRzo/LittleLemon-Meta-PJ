@@ -1,4 +1,4 @@
-# 🍋 Little Lemon — Table Booking Web App
+# Little Lemon — Table Booking Web App
 
 A React web application for the **Little Lemon** Mediterranean restaurant in Chicago.
 Built as the **Meta Front-End Developer Capstone Project**.
@@ -7,14 +7,14 @@ Built as the **Meta Front-End Developer Capstone Project**.
 
 ## Features
 
-- ✅ Table Booking Form with full validation and accessible markup
-- ✅ Dynamic time slots via `fetchAPI`
-- ✅ Booking Confirmation Page with all details
-- ✅ Responsive design (mobile-first)
-- ✅ Accessibility: ARIA labels, roles, skip link, focus management
-- ✅ 20+ Unit Tests (API, validation, reducer, form behaviour)
-- ✅ React Router (Home, Booking, Confirmation pages)
-- ✅ `useReducer` for managing available time slots
+- Table Booking Form with full validation and accessible markup
+- Dynamic time slots via `fetchAPI`
+- Booking Confirmation Page with all details
+- Responsive design (mobile-first)
+- Accessibility: ARIA labels, roles, skip link, focus management
+- 20+ Unit Tests (API, validation, reducer, form behaviour)
+- React Router (Home, Booking, Confirmation pages)
+- `useReducer` for managing available time slots
 
 ---
 
