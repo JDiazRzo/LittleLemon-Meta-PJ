@@ -1,0 +1,122 @@
+.booking-page__hero {
+  background: var(--color-secondary);
+  color: #fff;
+  padding: 3.5rem 1.5rem;
+}
+
+.booking-page__hero-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.booking-page__hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  color: var(--color-primary);
+  margin: 0 0 0.75rem;
+}
+
+.booking-page__hero p {
+  color: rgba(255,255,255,0.85);
+  font-size: 1.05rem;
+  max-width: 540px;
+  line-height: 1.65;
+  margin: 0;
+}
+
+.booking-page__content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem;
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 3rem;
+  align-items: start;
+}
+
+.booking-page__info {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  position: sticky;
+  top: 90px;
+}
+
+.info-card {
+  background: var(--color-light);
+  border-radius: 14px;
+  padding: 1.5rem;
+}
+
+.info-card h2 {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  color: var(--color-secondary);
+  margin: 0 0 1rem;
+  border-bottom: 2px solid var(--color-primary);
+  padding-bottom: 0.5rem;
+}
+
+.info-card ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.info-card li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  font-size: 0.9rem;
+  color: #444;
+  line-height: 1.4;
+}
+
+.info-card a {
+  color: var(--color-secondary);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.info-card a:hover {
+  text-decoration: underline;
+}
+
+
+.booking-page__form {
+  background: #fff;
+  border-radius: 16px;
+  padding: 2.5rem;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.07);
+}
+
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 900px) {
+  .booking-page__content {
+    grid-template-columns: 1fr;
+  }
+  .booking-page__info {
+    position: static;
+  }
+}
+
+@media (max-width: 540px) {
+  .booking-page__form {
+    padding: 1.25rem 1rem;
+  }
+}

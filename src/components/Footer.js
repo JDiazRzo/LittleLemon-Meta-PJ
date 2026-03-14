@@ -7,7 +7,7 @@ import './Footer.css';
  */
 function Footer() {
   return (
-    <footer className="footer" role="contentinfo">
+    <footer className="footer" role="contentinfo" id="contact">
       <div className="footer__inner">
         {/* Brand */}
         <div className="footer__brand">
