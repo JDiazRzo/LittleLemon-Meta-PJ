@@ -4,10 +4,6 @@ import BookingForm from '../components/BookingForm';
 import { submitAPI } from '../utils/api';
 import './BookingPage.css';
 
-/**
- * Reducer to manage available times state.
- * Accepts action { type: 'UPDATE_TIMES', payload: string[] }
- */
 export function timesReducer(state, action) {
   switch (action.type) {
     case 'UPDATE_TIMES':
@@ -23,14 +19,9 @@ export function timesReducer(state, action) {
  */
 function BookingPage() {
   const navigate = useNavigate();
-  // Managed via useReducer as required by the capstone spec
+  
   const [availableTimes, dispatch] = useReducer(timesReducer, []);
 
-  /**
-   * Handles form submission.
-   * Calls submitAPI and navigates to confirmation on success.
-   * @param {Object} formData
-   */
   const handleSubmit = (formData) => {
     const success = submitAPI(formData);
     if (success) {

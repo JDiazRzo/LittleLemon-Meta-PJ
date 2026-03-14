@@ -4,7 +4,7 @@
   gap: 2rem;
 }
 
-/* ── Fieldset / Section ─── */
+
 .form-section {
   border: 1.5px solid var(--color-border);
   border-radius: 12px;
@@ -21,7 +21,7 @@
   letter-spacing: 0.02em;
 }
 
-/* ── Form Groups ─── */
+
 .form-group {
   display: flex;
   flex-direction: column;
@@ -40,7 +40,6 @@
   color: var(--color-dark);
 }
 
-/* ── Inputs ─── */
 .form-group input[type="text"],
 .form-group input[type="email"],
 .form-group input[type="tel"],
@@ -93,14 +92,14 @@
   color: #999;
 }
 
-/* ── Row Layout ─── */
+
 .form-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 1rem;
 }
 
-/* ── Radio Group ─── */
+
 .radio-group {
   display: flex;
   gap: 1.25rem;
@@ -125,7 +124,7 @@
   cursor: pointer;
 }
 
-/* ── Helper text ─── */
+
 .form-hint {
   font-size: 0.8rem;
   color: #777;
@@ -135,7 +134,7 @@
   text-align: right;
 }
 
-/* ── Error messages ─── */
+
 .form-error {
   font-size: 0.82rem;
   color: #c0392b;
@@ -146,10 +145,10 @@
 }
 
 .form-error::before {
-  content: '⚠ ';
+  content: 'Error ';
 }
 
-/* ── Required indicator ─── */
+
 .required {
   color: #c0392b;
   font-weight: 700;
@@ -161,7 +160,7 @@
   margin: -0.5rem 0 0;
 }
 
-/* ── Submit Button ─── */
+
 .btn-submit {
   background: var(--color-primary);
   color: var(--color-dark);
@@ -192,7 +191,7 @@
   cursor: not-allowed;
 }
 
-/* Focus visible for keyboard users */
+
 .btn-submit:focus-visible {
   outline: 3px solid var(--color-secondary);
   outline-offset: 3px;

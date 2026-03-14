@@ -11,7 +11,6 @@ function ConfirmationPage() {
   const location = useLocation();
   const booking = location.state?.booking;
 
-  // Guard: if accessed directly without booking data, redirect home
   if (!booking) {
     return <Navigate to="/" replace />;
   }
@@ -28,7 +27,6 @@ function ConfirmationPage() {
     specialRequests,
   } = booking;
 
-  // Format date nicely
   const formattedDate = new Date(date + 'T12:00:00').toLocaleDateString('en-US', {
     weekday: 'long',
     year: 'numeric',
@@ -39,7 +37,7 @@ function ConfirmationPage() {
   return (
     <div className="confirmation-page">
       <div className="confirmation-card" role="main" aria-labelledby="confirmation-heading">
-        {/* Success icon */}
+    
         <div className="confirmation-card__icon" aria-hidden="true">✅</div>
 
         <h1 id="confirmation-heading">Reservation Confirmed!</h1>
@@ -48,42 +46,42 @@ function ConfirmationPage() {
           A confirmation has been sent to <strong>{email}</strong>.
         </p>
 
-        {/* Booking Summary */}
+
         <section className="confirmation-summary" aria-label="Booking summary">
           <h2>Your Booking Details</h2>
           <dl>
             <div className="summary-row">
-              <dt>📅 Date</dt>
+              <dt> Date</dt>
               <dd>{formattedDate}</dd>
             </div>
             <div className="summary-row">
-              <dt>🕔 Time</dt>
+              <dt> Time</dt>
               <dd>{time}</dd>
             </div>
             <div className="summary-row">
-              <dt>👥 Guests</dt>
+              <dt> Guests</dt>
               <dd>{guests} {parseInt(guests, 10) === 1 ? 'guest' : 'guests'}</dd>
             </div>
             <div className="summary-row">
-              <dt>🪑 Seating</dt>
+              <dt> Seating</dt>
               <dd>{seating.charAt(0).toUpperCase() + seating.slice(1)}</dd>
             </div>
             {occasion && (
               <div className="summary-row">
-                <dt>🎉 Occasion</dt>
+                <dt> Occasion</dt>
                 <dd>{occasion.charAt(0).toUpperCase() + occasion.slice(1)}</dd>
               </div>
             )}
             {specialRequests && (
               <div className="summary-row">
-                <dt>📝 Notes</dt>
+                <dt> Notes</dt>
                 <dd>{specialRequests}</dd>
               </div>
             )}
           </dl>
         </section>
 
-        {/* Reminder */}
+
         <aside className="confirmation-reminder" aria-label="Reminder">
           <p>
             <strong>Remember:</strong> Please arrive within 15 minutes of your reservation time.
@@ -92,7 +90,6 @@ function ConfirmationPage() {
           </p>
         </aside>
 
-        {/* Actions */}
         <div className="confirmation-actions">
           <Link to="/" className="btn-home" aria-label="Return to homepage">
             ← Back to Home

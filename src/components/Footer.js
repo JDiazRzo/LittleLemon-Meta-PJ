@@ -9,7 +9,7 @@ function Footer() {
   return (
     <footer className="footer" role="contentinfo" id="contact">
       <div className="footer__inner">
-        {/* Brand */}
+  
         <div className="footer__brand">
           <span className="footer__emoji" aria-hidden="true">🍋</span>
           <h2 className="footer__name">Little Lemon</h2>
@@ -19,7 +19,7 @@ function Footer() {
           </p>
         </div>
 
-        {/* Navigation */}
+       
         <nav aria-label="Footer navigation">
           <h3 className="footer__section-title">Navigation</h3>
           <ul role="list">
@@ -31,7 +31,7 @@ function Footer() {
           </ul>
         </nav>
 
-        {/* Contact */}
+       
         <address className="footer__contact">
           <h3 className="footer__section-title">Contact</h3>
           <ul role="list">
@@ -49,7 +49,7 @@ function Footer() {
           </ul>
         </address>
 
-        {/* Hours */}
+     
         <div className="footer__hours">
           <h3 className="footer__section-title">Hours</h3>
           <ul role="list">

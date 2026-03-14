@@ -1,6 +1,4 @@
-/* =====================
-   HEADER
-   ===================== */
+
 .skip-link {
   position: absolute;
   left: -9999px;
@@ -41,7 +39,7 @@
   justify-content: space-between;
 }
 
-/* Logo */
+
 .header__logo {
   display: flex;
   align-items: center;
@@ -74,7 +72,7 @@
   text-transform: uppercase;
 }
 
-/* Navigation */
+
 .header__nav ul {
   display: flex;
   list-style: none;
@@ -99,7 +97,7 @@
   color: var(--color-dark);
 }
 
-/* Hamburger */
+
 .header__hamburger {
   display: none;
   flex-direction: column;
@@ -130,7 +128,7 @@
   transform: translateY(-9px) rotate(-45deg);
 }
 
-/* Responsive */
+
 @media (max-width: 768px) {
   .header__hamburger {
     display: flex;

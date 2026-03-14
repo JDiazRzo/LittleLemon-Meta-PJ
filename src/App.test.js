@@ -6,7 +6,7 @@ import { validateBookingForm, isFormValid } from './utils/validation';
 import { fetchAPI, submitAPI } from './utils/api';
 import { timesReducer } from './pages/BookingPage';
 
-/* ── 1. API ─────────────────────────────────── */
+
 describe('fetchAPI', () => {
   test('returns an array of time strings', () => {
     const times = fetchAPI(new Date('2025-06-15'));
@@ -33,7 +33,7 @@ describe('submitAPI', () => {
   });
 });
 
-/* ── 2. Validation ──────────────────────────── */
+
 describe('validateBookingForm', () => {
   const valid = {
     date: '2099-12-31', time: '19:00', guests: 2,
@@ -78,7 +78,6 @@ describe('isFormValid', () => {
   test('false when errors exist', () => expect(isFormValid({ date: 'err' })).toBe(false));
 });
 
-/* ── 3. Reducer ─────────────────────────────── */
 describe('timesReducer', () => {
   test('UPDATE_TIMES sets new times', () => {
     const times = ['17:00', '18:00'];
@@ -89,7 +88,7 @@ describe('timesReducer', () => {
   });
 });
 
-/* ── 4. BookingForm ─────────────────────────── */
+
 const renderForm = (onSubmit = jest.fn()) =>
   render(<BrowserRouter><BookingForm onSubmit={onSubmit} /></BrowserRouter>);
 
@@ -174,7 +173,6 @@ describe('BookingForm', () => {
   });
 });
 
-/* ── 5. App Routing ─────────────────────────── */
 describe('App', () => {
   test('renders home page with hero heading', () => {
     render(<App />);

@@ -3,7 +3,7 @@ import { fetchAPI } from '../utils/api';
 import { validateBookingForm, isFormValid } from '../utils/validation';
 import './BookingForm.css';
 
-// Today's date in YYYY-MM-DD format for min attribute
+
 function getTodayString() {
   return new Date().toISOString().split('T')[0];
 }
@@ -11,9 +11,6 @@ function getTodayString() {
 /**
  * BookingForm component.
  * Handles table reservation with full validation and accessible markup.
- *
- * Props:
- *  - onSubmit: function(formData) => void
  */
 function BookingForm({ onSubmit }) {
   const [formData, setFormData] = useState({
@@ -34,26 +31,22 @@ function BookingForm({ onSubmit }) {
   const [touched, setTouched] = useState({});
   const [submitting, setSubmitting] = useState(false);
 
-  // Fetch available times when date changes
+
   useEffect(() => {
     if (formData.date) {
       const times = fetchAPI(new Date(formData.date));
       setAvailableTimes(times);
-      // Reset time if no longer available
       if (!times.includes(formData.time)) {
         setFormData((prev) => ({ ...prev, time: '' }));
       }
     } else {
       setAvailableTimes([]);
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [formData.date]);
 
-  // Validate on change if field was already touched
   useEffect(() => {
     if (Object.keys(touched).length > 0) {
       const validationErrors = validateBookingForm(formData);
-      // Only show errors for touched fields
       const filteredErrors = {};
       Object.keys(validationErrors).forEach((key) => {
         if (touched[key]) filteredErrors[key] = validationErrors[key];
@@ -74,7 +67,6 @@ function BookingForm({ onSubmit }) {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    // Mark all fields as touched
     const allTouched = Object.keys(formData).reduce((acc, key) => {
       acc[key] = true;
       return acc;
@@ -84,7 +76,6 @@ function BookingForm({ onSubmit }) {
     const validationErrors = validateBookingForm(formData);
     if (!isFormValid(validationErrors)) {
       setErrors(validationErrors);
-      // Focus on first error field
       const firstError = Object.keys(validationErrors)[0];
       const el = document.getElementById(firstError);
       if (el) el.focus();
@@ -117,11 +108,11 @@ function BookingForm({ onSubmit }) {
       aria-label="Table reservation form"
       noValidate
     >
-      {/* ── Section 1: Reservation Details ─────────────── */}
+    
       <fieldset className="form-section">
         <legend>Reservation Details</legend>
 
-        {/* Date */}
+        
         <div className={`form-group ${errors.date ? 'has-error' : ''}`}>
           <label htmlFor="date">
             Date <span aria-hidden="true" className="required">*</span>
@@ -141,7 +132,7 @@ function BookingForm({ onSubmit }) {
           {fieldError('date')}
         </div>
 
-        {/* Time */}
+      
         <div className={`form-group ${errors.time ? 'has-error' : ''}`}>
           <label htmlFor="time">
             Time <span aria-hidden="true" className="required">*</span>
@@ -170,7 +161,7 @@ function BookingForm({ onSubmit }) {
           {fieldError('time')}
         </div>
 
-        {/* Guests */}
+     
         <div className={`form-group ${errors.guests ? 'has-error' : ''}`}>
           <label htmlFor="guests">
             Number of Guests <span aria-hidden="true" className="required">*</span>
@@ -192,7 +183,7 @@ function BookingForm({ onSubmit }) {
           {fieldError('guests')}
         </div>
 
-        {/* Occasion */}
+      
         <div className="form-group">
           <label htmlFor="occasion">Occasion (optional)</label>
           <select
@@ -211,7 +202,7 @@ function BookingForm({ onSubmit }) {
           </select>
         </div>
 
-        {/* Seating preference */}
+     
         <div className="form-group" role="group" aria-labelledby="seating-label">
           <span id="seating-label" className="form-label">Seating Preference</span>
           <div className="radio-group">
@@ -232,12 +223,12 @@ function BookingForm({ onSubmit }) {
         </div>
       </fieldset>
 
-      {/* ── Section 2: Personal Information ─────────────── */}
+     
       <fieldset className="form-section">
         <legend>Your Information</legend>
 
         <div className="form-row">
-          {/* First Name */}
+         
           <div className={`form-group ${errors.firstName ? 'has-error' : ''}`}>
             <label htmlFor="firstName">
               First Name <span aria-hidden="true" className="required">*</span>
@@ -257,7 +248,7 @@ function BookingForm({ onSubmit }) {
             {fieldError('firstName')}
           </div>
 
-          {/* Last Name */}
+       
           <div className={`form-group ${errors.lastName ? 'has-error' : ''}`}>
             <label htmlFor="lastName">
               Last Name <span aria-hidden="true" className="required">*</span>
@@ -278,7 +269,7 @@ function BookingForm({ onSubmit }) {
           </div>
         </div>
 
-        {/* Email */}
+  
         <div className={`form-group ${errors.email ? 'has-error' : ''}`}>
           <label htmlFor="email">
             Email <span aria-hidden="true" className="required">*</span>
@@ -298,7 +289,7 @@ function BookingForm({ onSubmit }) {
           {fieldError('email')}
         </div>
 
-        {/* Phone */}
+      
         <div className={`form-group ${errors.phone ? 'has-error' : ''}`}>
           <label htmlFor="phone">Phone (optional)</label>
           <input
@@ -318,7 +309,6 @@ function BookingForm({ onSubmit }) {
           {fieldError('phone')}
         </div>
 
-        {/* Special Requests */}
         <div className="form-group">
           <label htmlFor="specialRequests">Special Requests (optional)</label>
           <textarea
@@ -338,12 +328,11 @@ function BookingForm({ onSubmit }) {
         </div>
       </fieldset>
 
-      {/* Required fields note */}
+   
       <p className="form-required-note" aria-live="off">
         <span aria-hidden="true" className="required">*</span> Required fields
       </p>
 
-      {/* Submit */}
       <button
         type="submit"
         className="btn-submit"

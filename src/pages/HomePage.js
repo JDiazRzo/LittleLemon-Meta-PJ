@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import './HomePage.css';
 
-// ── Specials Data ─────────────────────────────────────────
+
 const specials = [
   {
     id: 1,
@@ -30,7 +30,7 @@ const specials = [
   },
 ];
 
-// ── Testimonials Data ─────────────────────────────────────
+
 const testimonials = [
   {
     id: 1,
@@ -62,7 +62,7 @@ const testimonials = [
   },
 ];
 
-// ── Star Rating Helper ─────────────────────────────────────
+
 function StarRating({ rating, max = 5 }) {
   return (
     <span aria-label={`${rating} out of ${max} stars`} role="img">
@@ -73,12 +73,11 @@ function StarRating({ rating, max = 5 }) {
   );
 }
 
-// ── HomePage Component ────────────────────────────────────
+
 function HomePage() {
   return (
     <div className="home-page">
 
-      {/* ── Hero ─────────────────────────────────── */}
       <section className="hero" aria-label="Hero section">
         <div className="hero__content">
           <h1 className="hero__title">Little Lemon</h1>
@@ -101,7 +100,6 @@ function HomePage() {
         </div>
       </section>
 
-      {/* ── Weekly Specials ───────────────────────── */}
       <section className="specials" aria-labelledby="specials-heading" id="menu">
         <div className="section-inner">
           <div className="section-header">
@@ -125,7 +123,7 @@ function HomePage() {
                   </div>
                   <p>{item.description}</p>
                   <a href="#menu" className="special-card__link" aria-label={`Order ${item.name} for delivery`}>
-                    Order for delivery 🛵
+                    Order for delivery 
                   </a>
                 </div>
               </li>
@@ -134,7 +132,6 @@ function HomePage() {
         </div>
       </section>
 
-      {/* ── Testimonials ─────────────────────────── */}
       <section className="testimonials" aria-labelledby="testimonials-heading">
         <div className="section-inner">
           <h2 id="testimonials-heading">What Our Customers Say</h2>
@@ -155,7 +152,6 @@ function HomePage() {
         </div>
       </section>
 
-      {/* ── About ────────────────────────────────── */}
       <section className="about" aria-labelledby="about-heading" id="about">
         <div className="section-inner about__inner">
           <div className="about__text">

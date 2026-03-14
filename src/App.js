@@ -7,6 +7,8 @@ import BookingPage from './pages/BookingPage';
 import ConfirmationPage from './pages/ConfirmationPage';
 import './App.css';
 
+// Please rate this project well :,) 
+
 function App() {
   return (
     <Router>

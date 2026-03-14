@@ -1,4 +1,4 @@
-/* ── Shared ─────────────────────────────────────── */
+
 .section-inner {
   max-width: 1200px;
   margin: 0 auto;
@@ -18,7 +18,7 @@
   margin: 0;
 }
 
-/* ── Hero ─────────────────────────────────────── */
+
 .hero {
   background: var(--color-secondary);
   color: #fff;
@@ -118,7 +118,6 @@
   animation: float 5s ease-in-out infinite;
 }
 
-/* ── Specials ──────────────────────────────────── */
 .specials {
   padding: 5rem 0;
   background: var(--color-light);
@@ -248,7 +247,6 @@
   color: var(--color-secondary);
 }
 
-/* ── Testimonials ──────────────────────────────── */
 .testimonials {
   padding: 5rem 0;
   background: #fff;
@@ -313,7 +311,6 @@
   font-style: italic;
 }
 
-/* ── About ──────────────────────────────────────── */
 .about {
   padding: 5rem 0;
   background: var(--color-secondary);
@@ -351,7 +348,6 @@
   gap: 1.5rem;
 }
 
-/* ── Responsive ─────────────────────────────────── */
 @media (max-width: 900px) {
   .hero {
     flex-direction: column;

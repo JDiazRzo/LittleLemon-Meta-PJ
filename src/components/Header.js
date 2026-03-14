@@ -14,13 +14,13 @@ function Header() {
 
   return (
     <header className="header" role="banner">
-      {/* Accessibility: skip navigation link */}
+      
       <a href="#main-content" className="skip-link">
         Skip to main content
       </a>
 
       <div className="header__inner">
-        {/* Logo */}
+     
         <Link to="/" className="header__logo" aria-label="Little Lemon – Go to homepage">
           <span className="logo-circle" aria-hidden="true">🍋</span>
           <span className="logo-text">
@@ -29,7 +29,7 @@ function Header() {
           </span>
         </Link>
 
-        {/* Hamburger button for mobile */}
+       
         <button
           className={`header__hamburger ${menuOpen ? 'open' : ''}`}
           aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
@@ -42,7 +42,6 @@ function Header() {
           <span></span>
         </button>
 
-        {/* Navigation */}
         <nav
           id="main-nav"
           className={`header__nav ${menuOpen ? 'header__nav--open' : ''}`}
